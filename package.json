@@ -1,0 +1,21 @@
+{
+  "name": "bot-chat",
+  "version": "1.0.0",
+  "description": "Bot_Chat_IA_&_Bot_Telegram",
+  "license": "ISC",
+  "author": "Russel Kamgang",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "nodemon server.js",
+    "start:prod": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "grammy": "^1.44.0",
+    "nodemon": "^3.1.14",
+    "openai": "^6.45.0"
+  }
+}
