@@ -5,15 +5,44 @@ const histories = new Map();
 let bot;
 
 function getConversationId(context) {
-  // console.log(`${context.chat.id}:${context.from?.id || context.chat.id}`);
   return `${context.chat.id}:${context.from?.id || context.chat.id}`;
 }
 
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function markdownToTelegramHtml(text) {
+  let result = text;
+
+  result = result.replace(/```(\w*)\n([\s\S]*?)```/g, (_match, _lang, code) => {
+    return `<pre><code>${escapeHtml(code.trim())}</code></pre>`;
+  });
+
+  result = result.replace(/`([^`\n]+)`/g, (_match, code) => {
+    return `<code>${escapeHtml(code)}</code>`;
+  });
+
+  result = result.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  result = result.replace(/__(.+?)__/g, '<i>$1</i>');
+  result = result.replace(/_(.+?)_/g, '<i>$1</i>');
+
+  result = result.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+
+  result = result.replace(/^- (.+)$/gm, '• $1');
+
+  return result;
+}
+
 async function replyInChunks(context, text) {
-  const chunks = text.match(/[\s\S]{1,4000}/g) || ['Je n’ai pas pu générer de réponse.'];
+  const formatted = markdownToTelegramHtml(text);
+  const chunks = formatted.match(/[\s\S]{1,4000}/g) || ['Je n\'ai pas pu générer de réponse.'];
 
   for (const chunk of chunks) {
-    await context.reply(chunk);
+    await context.reply(chunk, { parse_mode: 'HTML' });
   }
 }
 
@@ -31,7 +60,7 @@ export function startTelegramBot() {
 
   bot.command('start', async (context) => {
     await context.reply(
-      'Bonjour ! Je suis ton assistant IA. Envoie-moi simplement un message. Utilise /reset pour effacer notre conversation.',
+      'Bonjour ! Je suis ton assistant IA. Envoie-moi simplement un message.\nUtilise /reset pour effacer notre conversation.',
     );
   });
 
@@ -55,8 +84,6 @@ export function startTelegramBot() {
     ].slice(-20);
 
     histories.set(conversationId, updatedHistory);
-
-    console.log('histories', histories);
 
     await replyInChunks(context, result.message);
   });
