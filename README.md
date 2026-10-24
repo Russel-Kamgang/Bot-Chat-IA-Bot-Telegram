@@ -1,14 +1,27 @@
-# Bot Chat IA et Bot Telegram
+<div align="center">
 
-Assistant conversationnel construit avec Node.js, accessible depuis **Telegram**, une **API HTTP** et une **application React**.
+# Bot Chat IA · Telegram, API et React
 
-Le modèle IA utilisé est :
+**Assistant conversationnel propulsé par Llama 3.3, utilisable depuis Telegram, une API REST ou une interface web**
 
-```text
-meta-llama/llama-3.3-70b-instruct:free
-```
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express_5-000000?style=for-the-badge&logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Telegram](https://img.shields.io/badge/Telegram_Bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+![OpenRouter](https://img.shields.io/badge/OpenRouter-Llama_3.3-6E56CF?style=for-the-badge)
 
-Proposé gratuitement par OpenRouter, avec des limites de requêtes et une disponibilité qui peuvent varier.
+</div>
+
+## En bref
+
+- **Trois points d'accès, un seul cerveau** : bot Telegram, API HTTP et application React partagent le même service IA
+- **Authentification JWT** avec mots de passe hachés (bcrypt)
+- **Historique des conversations** persisté dans MySQL, par utilisateur
+- **Rendu Markdown** des réponses dans l'interface web
+- **Architecture en couches** : routes → middleware → contrôleurs → services
+
+Modèle utilisé : `meta-llama/llama-3.3-70b-instruct:free` via OpenRouter (gratuit, avec des limites de débit et une disponibilité variables).
 
 ---
 
